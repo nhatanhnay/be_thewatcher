@@ -13,8 +13,6 @@ var DB *sql.DB
 func InitDB(host string, port string, user string, password string, dbname string) {
 	connStr := "host=" + host + " port=" + port + " user=" + user + " password=" + password + " dbname=" + dbname
 
-	fmt.Println(connStr)
-
 	db, err := sql.Open("postgres", connStr)
 	if err != nil {
 		fmt.Println(err)

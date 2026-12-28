@@ -1,13 +1,18 @@
 package utils
 
 import (
+    "errors"
     "fmt"
     "net/smtp"
 )
 
 func SendEmail(to string, subject string, body string) error {
-    from := "lecongnhatanh@gmail.com" 
-    password := "REMOVED"
+    secrets := ReadAllSecrets()
+    from := secrets["SMTP_USER"]
+    password := secrets["SMTP_PASS"]
+    if from == "" || password == "" {
+        return errors.New("SMTP_USER and SMTP_PASS must be set in config/secrets.env")
+    }
 
     smtpHost := "smtp.gmail.com"
     smtpPort := "587"

@@ -10,4 +10,4 @@ services:
     environment:
       - REDIS_PORT=6379
       - REDIS_DATABASES=16
-    command: redis-server --save 20 1 --loglevel warning --requirepass REMOVED
+    command: redis-server --save 20 1 --loglevel warning --requirepass ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
